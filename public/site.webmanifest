@@ -1,0 +1,23 @@
+{
+  "name": "ShoesView — 3D Sneaker Studio",
+  "short_name": "ShoesView",
+  "description": "Futuristic 3D interactive sneaker studio, exploded anatomy inspector, custom shoebox packing & physics vault.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#FF2A5F",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
