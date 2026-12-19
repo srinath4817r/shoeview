@@ -220,14 +220,14 @@ export function ShoeRacksSection({
                           key={shoe.id}
                           className="group relative flex flex-col items-center pt-5"
                         >
-                          {/* SINGLE NON-OVERLAPPING NARROW-TOP -> WIDE-BOTTOM TRIANGULAR SPOTLIGHT CONE */}
+                          {/* SINGLE FULL-SHOE TRIANGULAR SPOTLIGHT CONE: Color at top -> Luminous White wide wash heel-to-toe */}
                           <div
                             aria-hidden="true"
-                            className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 w-[104%] h-[208px] z-0 transition-opacity duration-300 opacity-85 group-hover:opacity-100"
+                            className="pointer-events-none absolute -top-2 -bottom-1 left-1/2 -translate-x-1/2 w-[114%] z-0 transition-opacity duration-300 opacity-90 group-hover:opacity-100"
                             style={{
-                              clipPath: 'polygon(46% 0%, 54% 0%, 96% 100%, 4% 100%)',
-                              background: `linear-gradient(180deg, ${beamColor}88 0%, ${beamColor}32 56%, ${beamColor}00 100%)`,
-                              filter: 'blur(3px)',
+                              clipPath: 'polygon(47% 0%, 53% 0%, 100% 100%, 0% 100%)',
+                              background: `linear-gradient(180deg, ${beamColor}b5 0%, ${beamColor}70 28%, color-mix(in srgb, ${beamColor} 38%, rgba(255,255,255,0.5)) 60%, rgba(255,255,255,0.44) 88%, rgba(255,255,255,0.16) 100%)`,
+                              filter: 'blur(3.5px)',
                             }}
                           />
 
@@ -261,11 +261,17 @@ export function ShoeRacksSection({
                               }}
                               className="relative z-10 w-full max-w-[220px] h-auto object-contain drop-shadow-[0_14px_14px_rgba(0,0,0,0.72)]"
                             />
-                            {/* Colored floor reflection + dark contact shadow on 3D deck */}
+                            {/* Wide heel-to-toe luminous white light pool + grounded sole contact shadow on 3D deck */}
                             <div
-                              className="pointer-events-none absolute -bottom-1.5 w-[76%] h-3 rounded-[50%] blur-[4px] opacity-65"
+                              className="pointer-events-none absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-[106%] h-4 rounded-[50%] blur-[5px] opacity-85"
                               style={{
-                                background: `radial-gradient(ellipse, ${beamColor}aa 0%, rgba(0,0,0,0.85) 80%)`,
+                                background: `radial-gradient(ellipse, rgba(255,255,255,0.62) 0%, ${beamColor}40 48%, rgba(0,0,0,0) 78%)`,
+                              }}
+                            />
+                            <div
+                              className="pointer-events-none absolute -bottom-1 left-1/2 -translate-x-1/2 w-[82%] h-2.5 rounded-[50%] blur-[3px] opacity-65"
+                              style={{
+                                background: 'radial-gradient(ellipse, rgba(0,0,0,0.85) 0%, transparent 78%)',
                               }}
                             />
                           </motion.div>

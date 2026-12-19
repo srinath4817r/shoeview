@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Play, Pause } from 'lucide-react'
 import { CORE_SHOES, type ShoeModel } from '../data/shoes'
 
 const WALK_WORDS = ['W', 'A', 'L', 'K', ' ', 'I', 'T', ' ', 'O', 'F', 'F']
@@ -122,7 +121,6 @@ function sampleFootGait(uRaw: number, strideHalfPct: number): FootPose {
 export function WalkSection({ theme }: WalkSectionProps) {
   const [shoeIndex, setShoeIndex] = useState(1) // Cardinal
   const [pickerOpen, setPickerOpen] = useState(false)
-  const [walking, setWalking] = useState(true)
 
   const progressRef = useRef(0.18)
   const leftShoeRef = useRef<HTMLDivElement>(null)
@@ -193,8 +191,6 @@ export function WalkSection({ theme }: WalkSectionProps) {
     // Paint initial frame immediately
     applyFrame(progressRef.current)
 
-    if (!walking) return
-
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000)
       last = now
@@ -207,7 +203,7 @@ export function WalkSection({ theme }: WalkSectionProps) {
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [walking, shoeIndex, paintColor])
+  }, [shoeIndex, paintColor])
 
   return (
     <section
@@ -220,14 +216,6 @@ export function WalkSection({ theme }: WalkSectionProps) {
           <span className="font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">
             Autonomous Walk · {shoe.name}
           </span>
-
-          <button
-            onClick={() => setWalking((w) => !w)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 dark:border-white/15 bg-white dark:bg-white/5 px-4 py-2 font-mono-tech text-[10px] font-bold uppercase tracking-[0.14em] hover:border-[#0f0d0c] dark:hover:border-white transition cursor-pointer"
-          >
-            {walking ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 fill-current" />}
-            <span>{walking ? 'Pause Walk' : 'Walk'}</span>
-          </button>
         </div>
 
         {/* Walk Stage (Silky Direct-Ref 60fps Biomechanical Stride) */}
@@ -315,12 +303,8 @@ export function WalkSection({ theme }: WalkSectionProps) {
           </div>
         </div>
 
-        {/* Bottom Caption + "Pick another pair" */}
-        <div className="mt-4 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 pt-4 border-t border-zinc-100 dark:border-white/10">
-          <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
-            Nobody in them yet. Natural heel-strike, mid-stance, and toe-off stride across the studio floor.
-          </p>
-
+        {/* Bottom Row: "Pick another pair" */}
+        <div className="mt-4 flex justify-end pt-4 border-t border-zinc-100 dark:border-white/10">
           <div className="relative flex flex-col items-end gap-2">
             <button
               onClick={() => setPickerOpen((v) => !v)}
